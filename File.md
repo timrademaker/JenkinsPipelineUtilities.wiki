@@ -1,0 +1,38 @@
+# Checking if a Path Exists
+## `exists`
+Returns `true` if a file exists at the specified path.
+### Parameters
+`filePath`: The path to the file.
+
+## `dirExists`
+Returns `true` if a folder exists at the specified path.
+### Parameters
+`directory`: The path to the folder.
+
+## `nameExists`
+Returns `true` if either a file or a folder exists at the specified path.
+### Parameters
+`path`: The path to the file or folder.
+
+# Creating And Deleting Items
+## `create`
+Used to create a new file with some content if the file doesn't exist.
+### Parameters
+`filePath`: The path to the file that should be created.
+`content`: The content that should be written to the file.
+
+## `write`
+Used to write to a file. If the file exists, it is overwritten. If it doesn't exist, the file is created.
+### Parameters
+`filePath`: The path to the file that should be created.
+`content`: The content that should be written to the file.
+
+## `createDir`
+Create a folder at the specified path, if it doesn't already exist.
+### Parameters
+`directory`: The path to the folder that should be created.
+
+## `delete`
+Delete a file or folder, if it exists.
+### Parameters
+`path`: The path of the file that should be deleted.
