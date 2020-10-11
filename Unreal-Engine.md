@@ -29,7 +29,7 @@ Build a project.
 
 `ue4.build("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', '', 'Win32', 'Shipping');`
 
-## `packageBuild`
+## `package`
 Packages a project.
 ### Parameters
 `projectDir`: The directory the project is in.
@@ -44,9 +44,9 @@ Packages a project.
 
 `configuration` (optional): The target configuration to build this project in. If left empty, the target specified in `init` is used.
 ### Example
-`ue4.packageBuild("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', "${env.WORKSPACE}/Builds");`
+`ue4.package("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', "${env.WORKSPACE}/Builds");`
 
-`ue4.packageBuild("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', "${env.WORKSPACE}/Builds", '', 'Win32', 'Shipping');`
+`ue4.package("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', "${env.WORKSPACE}/Builds", '', 'Win32', 'Shipping');`
 
 
 # Running Tests
