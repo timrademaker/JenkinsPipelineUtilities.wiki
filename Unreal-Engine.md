@@ -1,0 +1,100 @@
+# Initialization
+## `init`
+### Parameters
+`ueDir`: The root directory of Unreal Engine.
+
+`platform` (optional): The platform you want to build the project for. `Win64` by default.
+
+`configuration` (optional): The configuration to build the project in. `Development` by default.
+### Example
+`ue.init('C:/Program Files/Epic Games/UE_4.25');`
+
+`ue.init('C:/Program Files/Epic Games/UE_4.25', 'Win64', 'Shipping');`
+
+# Building and Packaging
+## `build`
+Build a project.
+### Parameters
+`projectDir`: The directory the project is in.
+
+`projectName`: The name of the project file (without `.uproject`).
+
+`logFile` (optional): The file to log build output to. Defaults to `${env.WORKSPACE}/logs/UnrealBuildLog-${env.BUILD_NUMBER}.log`.
+
+`platform` (optional): The target platform to build this project for. If left empty, the platform specified in `init` is used (default: `Win64`).
+
+`configuration` (optional): The target configuration to build this project in. If left empty, the target specified in `init` is used (default: `Development`).
+### Example
+`ue4.build("${env.WORKSPACE}/Path/To/Project", 'ExampleProject');`
+
+`ue4.build("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', '', 'Win32', 'Shipping');`
+
+## `packageBuild`
+Packages a project.
+### Parameters
+`projectDir`: The directory the project is in.
+
+`projectName`: The name of the project file (without `.uproject`).
+
+`outputDirectory`: The folder to output the packaged build in. 
+
+`logFile` (optional): The file to log build output to. Defaults to `${env.WORKSPACE}/logs/UnrealBuildLog-${env.BUILD_NUMBER}.log`.
+
+`platform` (optional): The target platform to build this project for. If left empty, the platform specified in `init` is used.
+
+`configuration` (optional): The target configuration to build this project in. If left empty, the target specified in `init` is used.
+### Example
+`ue4.packageBuild("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', "${env.WORKSPACE}/Builds");`
+
+`ue4.packageBuild("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', "${env.WORKSPACE}/Builds", '', 'Win32', 'Shipping');`
+
+
+# Running Tests
+## `runTestsNamed`
+### Parameters
+`projectDir`: The directory the project is in.
+
+`projectName`: The name of the project file (without `.uproject`).
+
+`testNames`: The list of test names to run.
+
+`minimumPriority` (optional): The minimum priority of the tests to run. Options: `Low`, `Medium`, `High`, `Critical`.
+### Example
+`ue4.runTestsNamed("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', ['Project.TestName']);`
+
+
+## `runTestsContaining`
+### Parameters
+`projectDir`: The directory the project is in.
+
+`projectName`: The name of the project file (without `.uproject`).
+
+`content`: The string used to filter the tests. If a test name contains this string, it will be run.
+
+`minimumPriority` (optional): The minimum priority of the tests to run. Options: `Low`, `Medium`, `High`, `Critical`.
+### Example
+`ue4.runTestsContaining("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', 'PlayerInteraction');`
+
+
+## `runTestsFiltered`
+### Parameters
+`projectDir`: The directory the project is in.
+
+`projectName`: The name of the project file (without `.uproject`).
+
+`filter`: The filter to use. Options: `Engine`, `Smoke`, `Stress`, `Perf`, `Product`.
+
+`minimumPriority` (optional): The minimum priority of the tests to run. Options: `Low`, `Medium`, `High`, `Critical`.
+### Example
+`ue4.runTestsFiltered("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', 'Smoke');`
+
+
+## `runAllTests`
+### Parameters
+`projectDir`: The directory the project is in.
+
+`projectName`: The name of the project file (without `.uproject`).
+
+`minimumPriority` (optional): The minimum priority of the tests to run. Options: `Low`, `Medium`, `High`, `Critical`.
+### Example
+`ue4.runAllTests("${env.WORKSPACE}/Path/To/Project", 'ExampleProject');`
