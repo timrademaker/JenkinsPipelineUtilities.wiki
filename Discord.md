@@ -1,20 +1,33 @@
-# Sending a Message
-Sending a (plain) message can be done using the `sendMessage` function.
+# Sending Messages
+## `sendMessage`
+Send a (plain) message to a Discord webhook.
+### Parameters
 `webhookUrl`: The URL of your Discord webhook.
+
 `message`: The content of the message.
 
-# Sending an Embed
-To send an embed, use the `sendEmbed` function.
+## `sendEmbed`
+Send an embed to a Discord webhook.
+### Parameters
 `webhookUrl`: The URL of your Discord webhook.
-`title`: The title of the embed
-`description`: The description of the embed. Can be empty.
-`color` (optional): The color to use for the embed, represented by a decimal value. Examples: 3066993 (green), 15158332 (red), 16776960 (yellow).
+
+`title`: The title of the embed.
+
+`description` (optional): The description of the embed.
+
+`color` (optional): The color to use for the embed, represented by a decimal value. Examples: `3066993` (green), `15158332` (red), `16776960` (yellow).
+
 `fields` (optional): Fields to include in the header, represented by an array of a two-string array (title and value). Example: `[['Title', 'Value'], ['Title2', 'Value2']]`.
+
 `footer` (optional): The embed's footer.
+
 `url` (optional): The URL that the embed's title links to.
 
-# Sending Files
-Sending files can be done using the `sendFiles`-function.
+## `sendFile`
+Send one or more files to a Discord webhook.
+### Parameters
 `webhookUrl`: The URL of your Discord webhook.
-`files`: An array of the paths of files to send.
+
+`files`: Either a `String`or a `List` of the path(s) of the file(s) to send.
+
 `message` (optional): The content of the message.
