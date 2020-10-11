@@ -2,6 +2,7 @@
 Set up the Unity base directory, so that Unity can be used in the other functions.
 ## Parameters
 `unityDir`: The directory Unity is located in.
+
 ## Example
 `unity.init('C:/Program Files/Unity/Hub/Editor/2019.2.17f1');`
 
@@ -19,9 +20,12 @@ Executes a method from an editor script. This can be used to, for example, build
 
 `noGraphics` (optional): If set to true, no graphics device is initialized. This allows Unity to run on devices without a GPU, but prevents Enlighten from baking GI (as this requires GPU acceleration).
 
-`additionalParameters` (optional): Additional [command line arguments](https://docs.unity3d.com/Manual/CommandLineArguments.html)to pass to Unity. 
+`additionalParameters` (optional): Additional [command line arguments](https://docs.unity3d.com/Manual/CommandLineArguments.html) to pass to Unity. 
+
 ## Example
 `unity.execute('C:/Unity Workspace/ExampleProject', 'BuildScripts.BuildGame');`
+
+`unity.execute('C:/Unity Workspace/ExampleProject', 'BuildScripts.BuildGame', 'PS4', '', true, '-noUpm -force-free');`
 
 
 # `runTests`
@@ -43,3 +47,8 @@ Using this in combination with `testFilters` will result in only tests matching 
 `testResultFile` (optional): The (xml) file to output test results in. If left empty, the test results will be placed in `${env.WORKSPACE}/logs/UnityTestLog-${env.BUILD_NUMBER}.xml`.
 
 `noGraphics` (optional): If set to true, no graphics device is initialized. This allows Unity to run on devices without a GPU.
+
+## Example
+`unity.runTests('C:/Unity Workspace/ExampleProject');`
+
+`unity.runTests('C:/Unity Workspace/ExampleProject', 'Android', '', 'SmokeTests', "${env.WORKSPACE}/Game/testSettings.json");`
