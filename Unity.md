@@ -14,7 +14,7 @@ Executes a method from an editor script. This can be used to, for example, build
 
 `methodToExecute`: The method to execute. This follows the convention of `[Namespace.]ClassName.FunctionName`, where `FunctionName` is a public static member function of `ClassName`.
 
-`buildTarget` (optional): The [build target](https://docs.unity3d.com/ScriptReference/BuildTarget.html) for this project.
+`buildTarget` (optional): The build target for this project. Possible options are:`Standalone`, `Win`, `Win64`, `OSXUniversal`, `Linux64`, `iOS`, `Android`, `WebGL`, `XboxOne`, `PS4`, `WindowsStoreApps`, `Switch`, `tvOS`.
 
 `logFile` (optional): The file to log Unity's build output to. Defaults to `${env.WORKSPACE}/logs/UnityLog-${env.BUILD_NUMBER}.txt` if not specified.
 
