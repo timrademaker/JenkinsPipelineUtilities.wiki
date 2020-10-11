@@ -1,15 +1,16 @@
-# `init`
+# Initialization
+## `init`
 Set up the Unity base directory, so that Unity can be used in the other functions.
-## Parameters
+### Parameters
 `unityDir`: The directory Unity is located in.
 
-## Example
+### Example
 `unity.init('C:/Program Files/Unity/Hub/Editor/2019.2.17f1');`
 
-
-# `execute`
+# Executing Editor Methods
+## `execute`
 Executes a method from an editor script. This can be used to, for example, build a project.
-## Parameters
+### Parameters
 `projectDir`: The directory the project is in.
 
 `methodToExecute`: The method to execute. This follows the convention of `[Namespace.]ClassName.FunctionName`, where `FunctionName` is a public static member function of `ClassName`.
@@ -22,15 +23,15 @@ Executes a method from an editor script. This can be used to, for example, build
 
 `additionalParameters` (optional): Additional [command line arguments](https://docs.unity3d.com/Manual/CommandLineArguments.html) to pass to Unity. 
 
-## Example
+### Example
 `unity.execute('C:/Unity Workspace/ExampleProject', 'BuildScripts.BuildGame');`
 
 `unity.execute('C:/Unity Workspace/ExampleProject', 'BuildScripts.BuildGame', 'PS4', '', true, '-noUpm -force-free');`
 
-
-# `runTests`
+# Running Tests
+## `runTests`
 Run automation tests for a project. If any of the tests fail, the build will be marked as unstable.
-## Parameters
+### Parameters
 `projectDir`: The directory the project is in.
 
 `testPlatform` (optional): [The platform you want to run the tests on](https://docs.unity3d.com/Packages/com.unity.test-framework@1.1/manual/reference-command-line.html#testplatform). Defaults to Editor Mode.
@@ -48,7 +49,7 @@ Using this in combination with `testFilters` will result in only tests matching 
 
 `noGraphics` (optional): If set to true, no graphics device is initialized. This allows Unity to run on devices without a GPU.
 
-## Example
+### Example
 `unity.runTests('C:/Unity Workspace/ExampleProject');`
 
 `unity.runTests('C:/Unity Workspace/ExampleProject', 'Android', '', 'SmokeTests', "${env.WORKSPACE}/Game/testSettings.json");`
