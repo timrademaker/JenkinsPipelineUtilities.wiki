@@ -19,12 +19,14 @@ Returns `true` if either a file or a folder exists at the specified path.
 Used to create a new file with some content if the file doesn't exist.
 ### Parameters
 `filePath`: The path to the file that should be created.
+
 `content`: The content that should be written to the file.
 
 ## `write`
 Used to write to a file. If the file exists, it is overwritten. If it doesn't exist, the file is created.
 ### Parameters
 `filePath`: The path to the file that should be created.
+
 `content`: The content that should be written to the file.
 
 ## `createDir`
