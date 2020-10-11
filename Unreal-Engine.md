@@ -52,29 +52,31 @@ Packages a project.
 # Running Tests
 Run automation tests for a project. If any of the tests fail, the build will be marked as unstable.
 ## `runTestsNamed`
+Run tests with a specified name or containing a specified string.
 ### Parameters
 `projectDir`: The directory the project is in.
 
 `projectName`: The name of the project file (without `.uproject`).
 
-`testNames`: The list of test names to run.
+`testNames`: The list of test names to run. Can also be a part of a name.
 
 `minimumPriority` (optional): The minimum priority of the tests to run. Options: `Low`, `Medium`, `High`, `Critical`.
 ### Example
-`ue4.runTestsNamed("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', ['Project.TestName']);`
+`ue4.runTestsNamed("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', ['Project.TestName', 'Interaction']);`
 
 
-## `runTestsContaining`
+## `runTestsCheckpointed`
+Run tests with a specified name or containing a specified string, with checkpoints in case of a crash.
 ### Parameters
 `projectDir`: The directory the project is in.
 
 `projectName`: The name of the project file (without `.uproject`).
 
-`content`: The string used to filter the tests. If a test name contains this string, it will be run.
+`testNames`: The list of test names to run. Can also be a part of a name.
 
 `minimumPriority` (optional): The minimum priority of the tests to run. Options: `Low`, `Medium`, `High`, `Critical`.
 ### Example
-`ue4.runTestsContaining("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', 'PlayerInteraction');`
+`ue4.runTestsContaining("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', ['PlayerInteraction']);`
 
 
 ## `runTestsFiltered`
