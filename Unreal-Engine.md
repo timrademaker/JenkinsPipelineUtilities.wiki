@@ -50,6 +50,7 @@ Packages a project.
 
 
 # Running Tests
+Run automation tests for a project. If any of the tests fail, the build will be marked as unstable.
 ## `runTestsNamed`
 ### Parameters
 `projectDir`: The directory the project is in.
