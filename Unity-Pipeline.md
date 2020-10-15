@@ -36,11 +36,11 @@ pipeline {
     
     environment {
         // Perforce
-        P4_CREDENTIALS = 'Tim180112_P4'      // The ID of the Perforce credentials to use
+        P4_CREDENTIALS = 'Tim180112_P4'         // The ID of the Perforce credentials to use
         P4_WORKSPACE = 'Tim180112-Jenkins'      // The Perforce workspace to use
 
         // Project settings
-        PROJECT_DIRECTORY = 'ExampleProject'    // Project directory, relavite to the workspace root
+        PROJECT_DIRECTORY = 'ExampleProject'    // Project directory, relative to the workspace root
 
         // Steam
         STEAM_APPID = '1000'
