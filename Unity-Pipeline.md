@@ -1,0 +1,141 @@
+# Example Pipeline Script
+A pipeline for unity that runs the project's tests, builds the project, deploys the build to Steam and notifies your team of the pipeline's result through a Discord webhook.
+
+Run the pipeline once after creating it to set up the parameters.
+
+## Pipeline Script
+```
+library(identifier: 'JenkinsPipelineUtilities@master', retriever: modernSCM([$class: 'GitSCMSource', credentialsId: '', remote: 'https://github.com/timrademaker/JenkinsPipelineUtilities.git']))
+
+pipeline {
+    parameters {
+        // Project
+        string(defaultValue: params.BUILD_METHOD ? params.BUILD_METHOD : '', description: 'The method to execute in order to build the project.', name: 'BUILD_METHOD', trim: true)
+        string(defaultValue: params.TEST_FILTERS ? params.TEST_FILTERS : '', description: 'The test filters to use when running tests. Separate different filters with a \';\'.', name: 'TEST_FILTERS', trim: true)
+
+        // Discord
+        credentials(credentialType: 'org.jenkinsci.plugins.plaincredentials.impl.StringCredentialsImpl', defaultValue: params.DISCORD_WEBHOOK ? params.DISCORD_WEBHOOK : '', description: 'The webhook to use to notify the team for build results.', name: 'DISCORD_WEBHOOK', required: false)
+
+        // Shipping
+        booleanParam(defaultValue: params.SHOULD_DEPLOY ? params.SHOULD_DEPLOY : false, description: 'True if the build should be deployed.', name: 'SHOULD_DEPLOY')
+        booleanParam(defaultValue: params.DEPLOY_UNSTABLE_BUILD ? params.DEPLOY_UNSTABLE_BUILD : false, description: 'True if the build should be deployed even if it is marked as unstable.', name: 'DEPLOY_UNSTABLE_BUILD')
+        credentials(credentialType: 'com.cloudbees.plugins.credentials.impl.UsernamePasswordCredentialsImpl', defaultValue: params.STEAM_CREDS ? "${params.STEAM_CREDS}" : '', description: 'Login credentials for Steam.', name: 'STEAM_CREDS', required: true)
+        string(defaultValue: params.STEAM_DEPLOYMENTBRANCH ? params.STEAM_DEPLOYMENTBRANCH : '', description: 'The branch to which this game should automatically be deployed. Can\'t be \'default\'.', name: 'STEAM_DEPLOYMENTBRANCH', trim: true)
+        booleanParam(defaultValue: params.IS_PREVIEW ? params.IS_PREVIEW : false, description: 'True if this build is a preview (i.e. should not actually be deployed).', name: 'IS_PREVIEW')
+    }
+    
+    agent {
+        node {
+            label ""
+        }
+    }
+    
+    options {
+        timeout(time: 45, unit: 'MINUTES')
+    }
+    
+    environment {
+        // Perforce
+        P4_CREDENTIALS = 'Tim180112_P4'      // The ID of the Perforce credentials to use
+        P4_WORKSPACE = 'Tim180112-Jenkins'      // The Perforce workspace to use
+
+        // Project settings
+        PROJECT_DIRECTORY = 'ExampleProject'    // Project directory, relavite to the workspace root
+
+        // Steam
+        STEAM_APPID = '1000'
+        STEAM_DEPOTID = '1001'
+
+        // Unity base directory
+        UNITY_DIRECTORY = 'C:/Program Files/Unity/Hub/Editor/2019.2.16f1';
+    }
+    
+    stages {
+        stage('Setup') {
+            steps {
+                script {
+                    p4.pull(env.P4_CREDENTIALS, env.P4_WORKSPACE, 'jenkins-${JOB_BASE_NAME}');
+                    unity.init(env.UNITY_DIRECTORY);
+                }
+            }
+        }
+        stage('Run Tests') {
+            steps {
+                script {
+                    unity.runTests("${env.WORKSPACE}/${env.PROJECT_DIRECTORY}", '', params.TEST_FILTERS.split(';'));
+                }
+            }
+        }
+        stage('Build') {
+            steps {
+                script {
+                    unity.execute("${env.WORKSPACE}/${env.PROJECT_DIRECTORY}", params.BUILD_METHOD);
+                }
+            }
+        }
+        stage('Deploy') {
+            when {
+                expression {
+                    params.SHOULD_DEPLOY &&
+                    (currentBuild.result != 'UNSTABLE' || params.DEPLOY_UNSTABLE_BUILD)
+                }
+            }
+            
+            steps {
+                script {
+                    contentRoot = "${env.WORKSPACE}/out/build/WindowsNoEditor";
+                    steam.createDepotManifest(params.STEAM_DEPOTID, contentRoot);
+                    appManifest = steam.createAppManifest(env.STEAM_APPID, env.STEAM_DEPOTID, contentRoot, "${env.JOB_BASE_NAME}-${env.BUILD_NUMBER}", params.IS_PREVIEW, setLiveOnBranch: params.STEAM_DEPLOYMENTBRANCH);
+                    steam.tryDeploy(params.STEAM_CREDS, appManifest);
+                }
+            }
+            
+        }
+    }
+    
+    post {
+        success {
+            script {
+                if(params.DISCORD_WEBHOOK) {
+                    withCredentials([string(credentialsId: params.DISCORD_WEBHOOK, variable: 'WEBHOOK_URL')]) {
+                        discord.sendMessage(env.WEBHOOK_URL, "Ran Jenkins Pipeline for ${env.JOB_BASE_NAME}", "[Build #${env.BUILD_NUMBER}](${env.BUILD_URL})", '3066993', '', [['**Pipeline Result**', ':white_check_mark: Build succeeded!']]);
+                    }
+                }
+            }
+        }
+        
+        unsuccessful {
+            script {
+                if(params.DISCORD_WEBHOOK) {
+                    withCredentials([string(credentialsId: params.DISCORD_WEBHOOK, variable: 'WEBHOOK_URL')]) {
+                        discord.sendMessage(env.WEBHOOK_URL, "Ran Jenkins Pipeline for ${env.JOB_BASE_NAME}", "[Build #${env.BUILD_NUMBER}](${env.BUILD_URL})", '15158332', '', [['**Pipeline Result**', ':x: Build failed!']]);
+                    }
+                }
+            }
+        }
+
+        unstable {
+            script {
+                if(params.DISCORD_WEBHOOK) {
+                    withCredentials([string(credentialsId: params.DISCORD_WEBHOOK, variable: 'WEBHOOK_URL')]) {
+                        discord.sendMessage(env.WEBHOOK_URL, "Ran Jenkins Pipeline for ${env.JOB_BASE_NAME}", "[Build #${env.BUILD_NUMBER}](${env.BUILD_URL})", '16776960', '', [['**Pipeline Result**', ':warning: Build unstable!']]);
+                    }
+                }
+            }
+        }
+        
+        always {
+            script {
+                log.parse();
+            }
+        }
+
+        cleanup {
+            script {
+                file.delete("${env.WORKSPACE}/out");
+                file.delete("${env.WORKSPACE}/temp");
+            }
+        }
+    }
+}
+```
