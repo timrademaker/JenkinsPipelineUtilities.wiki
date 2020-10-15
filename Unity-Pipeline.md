@@ -43,8 +43,8 @@ pipeline {
         PROJECT_DIRECTORY = 'ExampleProject'    // Project directory, relative to the workspace root
 
         // Steam
-        STEAM_APPID = '1000'
-        STEAM_DEPOTID = '1001'
+        STEAM_APPID = '1000'                    // The app ID of the game to ship to Steam.
+        STEAM_DEPOTID = '1001'                  // The depot ID of the games's depot.
 
         // Unity base directory
         UNITY_DIRECTORY = 'C:/Program Files/Unity/Hub/Editor/2019.2.16f1';
