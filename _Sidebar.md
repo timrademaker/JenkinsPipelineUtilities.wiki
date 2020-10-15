@@ -12,3 +12,6 @@
   * [Logging](https://github.com/timrademaker/JenkinsPipelineUtilities/wiki/Log)
   * [File Operations](https://github.com/timrademaker/JenkinsPipelineUtilities/wiki/File)
   * [FailStage](https://github.com/timrademaker/JenkinsPipelineUtilities/wiki/FailStage)
+* Example Pipelines
+  * [Unity Pipeline](https://github.com/timrademaker/JenkinsPipelineUtilities/wiki/Unity-Pipeline)
+  * [Unreal Engine Pipeline](https://github.com/timrademaker/JenkinsPipelineUtilities/wiki/Unreal-Engine-Pipeline)
