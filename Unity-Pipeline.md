@@ -98,7 +98,7 @@ pipeline {
             script {
                 if(params.DISCORD_WEBHOOK) {
                     withCredentials([string(credentialsId: params.DISCORD_WEBHOOK, variable: 'WEBHOOK_URL')]) {
-                        discord.sendMessage(env.WEBHOOK_URL, "Ran Jenkins Pipeline for ${env.JOB_BASE_NAME}", "[Build #${env.BUILD_NUMBER}](${env.BUILD_URL})", '3066993', '', [['**Pipeline Result**', ':white_check_mark: Build succeeded!']]);
+                        discord.sendMessage(env.WEBHOOK_URL, "Ran Jenkins Pipeline for ${env.JOB_BASE_NAME}", "[Build #${env.BUILD_NUMBER}](${env.BUILD_URL})", '3066993', '', [['**Build Result**', ':white_check_mark: Build succeeded!']]);
                     }
                 }
             }
@@ -108,7 +108,7 @@ pipeline {
             script {
                 if(params.DISCORD_WEBHOOK) {
                     withCredentials([string(credentialsId: params.DISCORD_WEBHOOK, variable: 'WEBHOOK_URL')]) {
-                        discord.sendMessage(env.WEBHOOK_URL, "Ran Jenkins Pipeline for ${env.JOB_BASE_NAME}", "[Build #${env.BUILD_NUMBER}](${env.BUILD_URL})", '15158332', '', [['**Pipeline Result**', ':x: Build failed!']]);
+                        discord.sendMessage(env.WEBHOOK_URL, "Ran Jenkins Pipeline for ${env.JOB_BASE_NAME}", "[Build #${env.BUILD_NUMBER}](${env.BUILD_URL})", '15158332', '', [['**Build Result**', ':x: Build failed!']]);
                     }
                 }
             }
@@ -118,7 +118,7 @@ pipeline {
             script {
                 if(params.DISCORD_WEBHOOK) {
                     withCredentials([string(credentialsId: params.DISCORD_WEBHOOK, variable: 'WEBHOOK_URL')]) {
-                        discord.sendMessage(env.WEBHOOK_URL, "Ran Jenkins Pipeline for ${env.JOB_BASE_NAME}", "[Build #${env.BUILD_NUMBER}](${env.BUILD_URL})", '16776960', '', [['**Pipeline Result**', ':warning: Build unstable!']]);
+                        discord.sendMessage(env.WEBHOOK_URL, "Ran Jenkins Pipeline for ${env.JOB_BASE_NAME}", "[Build #${env.BUILD_NUMBER}](${env.BUILD_URL})", '16776960', '', [['**Build Result**', ':warning: Build unstable!']]);
                     }
                 }
             }
