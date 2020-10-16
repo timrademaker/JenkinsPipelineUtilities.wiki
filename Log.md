@@ -19,7 +19,12 @@ Logs a message to the console, with the prefix `WARNING:`.
 
 ## `error`
 Logs a message to the console, with the prefix `ERROR:`.
+### Parameters
+`message`: The message to log.
 
+
+## `currentStage`
+Logs the name of the current stage, with the prefix `Stage:`.
 
 # Other Functions
 ## `parse`
