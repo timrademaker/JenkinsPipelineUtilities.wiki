@@ -79,8 +79,8 @@ pipeline {
         stage('Run Tests') {
             steps {
                 script {
-                    if(env.TEST_FILTERS) {
-                        ue4.runTestsNamed("${env.WORKSPACE}/${env.PROJECT_DIRECTORY}", env.PROJECT_NAME, env.TEST_FILTERS.split(';'));
+                    if(params.TEST_FILTERS) {
+                        ue4.runTestsNamed("${env.WORKSPACE}/${env.PROJECT_DIRECTORY}", env.PROJECT_NAME, params.TEST_FILTERS.split(';'));
                     }
                 }
             }
