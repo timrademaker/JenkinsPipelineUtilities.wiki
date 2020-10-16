@@ -38,3 +38,17 @@ Create a folder at the specified path, if it doesn't already exist.
 Delete a file or folder, if it exists.
 ### Parameters
 `path`: The path of the file that should be deleted.
+
+## `zip`
+Zip a folder or a file.
+### Parameters
+`pathToCompress`: The path to the file or folder to compress.
+
+`destinationPath`: The path where the zip file should be placed.
+
+## `unzip`
+Unzip an archive.
+### Parameters
+`zipFile`: The path of the archive to unpack.
+
+`destinationPath`: The folder in which the unpacked archive should be placed.
