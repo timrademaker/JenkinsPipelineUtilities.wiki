@@ -3,6 +3,7 @@
 * Building and Testing
   * [Unity](https://github.com/timrademaker/JenkinsPipelineUtilities/wiki/Unity)
   * [Unreal Engine](https://github.com/timrademaker/JenkinsPipelineUtilities/wiki/Unreal-Engine)
+  * [Visual Studio](https://github.com/timrademaker/JenkinsPipelineUtilities/wiki/Visual-Studio)
 * Messaging
   * [Discord](https://github.com/timrademaker/JenkinsPipelineUtilities/wiki/Discord)
 * Shipping
