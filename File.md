@@ -52,3 +52,10 @@ Unzip an archive.
 `zipFile`: The path of the archive to unpack.
 
 `destinationPath`: The folder in which the unpacked archive should be placed.
+
+## `download`
+Download a file.
+### Parameters
+`downloadUrl`: The URL to download the file from.
+
+`outputFile`: The file to which the downloaded file should be output.
