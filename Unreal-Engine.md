@@ -29,7 +29,7 @@ Build a project.
 
 `ue4.build("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', '', 'Win32', 'Shipping');`
 
-## `package`
+## `packageProject`
 Packages a project.
 ### Parameters
 `projectDir`: The directory the project is in.
@@ -48,6 +48,15 @@ Packages a project.
 
 `ue4.package("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', "${env.WORKSPACE}/Builds", '', 'Win32', 'Shipping');`
 
+# Data Validation
+## `validateData`
+Run data validation on the project
+### Parameters
+`projectDir`: The directory the project is in.
+
+`projectName`: The name of the project file (without `.uproject`).
+
+`turnUnstableOnFailure`: If true, build is marked as unstable when any of the assets fails validation. Defaults to false.
 
 # Running Tests
 Run automation tests for a project. If any of the tests fail, the build will be marked as unstable.
