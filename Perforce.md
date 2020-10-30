@@ -6,7 +6,7 @@ Set up the configuration for a Perforce connection.
 
 `workspaceNameFormat`: The format to use for the (temporary) workspace. When this is the name of an existing workspace, the existing workspace is used instead.
 
-`depotView` (optional): The depot view to use when syncing.
+`workspaceTemplate` (optional): The workspace to use as a template for the Jenkins syncing workspace.
 
 `viewMapping` (optional): The view mapping to use for the workspace.
 
