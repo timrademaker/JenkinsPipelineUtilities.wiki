@@ -46,6 +46,8 @@ Zip a folder or a file.
 
 `destinationPath`: The path where the zip file should be placed.
 
+`optimalCompression` (optional): If `true`, the archive is compressed as much as possible. This is a trade-off between compression speed and archive size. Defaults to `true`.
+
 ## `unzip`
 Unzip an archive.
 ### Parameters
