@@ -39,7 +39,8 @@ pipeline {
     environment {
         // Perforce
         P4_CREDENTIALS = 'Tim180112_P4'                 // The ID of the Perforce credentials to use
-        P4_WORKSPACE = 'Tim180112-Jenkins'              // The Perforce workspace to use
+        P4_WORKSPACE_FORMAT = 'Tim180112-Jenkins-${env.JOB_BASE_NAME}'
+        P4_WORKSPACE_TEMPLATE = 'Tim180112-Jenkins'     // The Perforce workspace to use as template
 
         // Project
         PROJECT_NAME = 'ExampleProject'                 // The name of the project file (without '.uproject')
@@ -58,7 +59,8 @@ pipeline {
         stage('Setup') {
             steps {
                 script {
-                    p4.pull(env.P4_CREDENTIALS, env.P4_WORKSPACE, 'jenkins-${JOB_NAME}');
+                    p4.init(env.P4_CREDENTIALS, env.P4_WORKSPACE_FORMAT, env.P4_WORKSPACE_TEMPLATE)
+                    p4.pull();
                     ue4.init("${env.UE_DIR}", 'Win64', 'Development');
                 }
             }
