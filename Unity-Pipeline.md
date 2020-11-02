@@ -36,15 +36,16 @@ pipeline {
     
     environment {
         // Perforce
-        P4_CREDENTIALS = 'Tim180112_P4'         // The ID of the Perforce credentials to use
-        P4_WORKSPACE = 'Tim180112-Jenkins'      // The Perforce workspace to use
+        P4_CREDENTIALS = 'Tim180112_P4'                 // The ID of the Perforce credentials to use
+        P4_WORKSPACE_FORMAT = 'Tim180112-Jenkins-${env.JOB_BASE_NAME}'
+        P4_WORKSPACE_TEMPLATE = 'Tim180112-Jenkins'     // The Perforce workspace to use as template
 
         // Project settings
-        PROJECT_DIRECTORY = 'ExampleProject'    // Project directory, relative to the workspace root
+        PROJECT_DIRECTORY = 'ExampleProject'            // Project directory, relative to the workspace root
 
         // Steam
-        STEAM_APPID = '1000'                    // The app ID of the game to ship to Steam.
-        STEAM_DEPOTID = '1001'                  // The depot ID of the games's depot.
+        STEAM_APPID = '1000'                            // The app ID of the game to ship to Steam.
+        STEAM_DEPOTID = '1001'                          // The depot ID of the games's depot.
 
         // Unity base directory
         UNITY_DIRECTORY = 'C:/Program Files/Unity/Hub/Editor/2019.2.16f1';
@@ -54,7 +55,8 @@ pipeline {
         stage('Setup') {
             steps {
                 script {
-                    p4.pull(env.P4_CREDENTIALS, env.P4_WORKSPACE, 'jenkins-${JOB_BASE_NAME}');
+                    p4.init(env.P4_CREDENTIALS, env.P4_WORKSPACE_FORMAT, env.P4_WORKSPACE_TEMPLATE)
+                    p4.pull();
                     unity.init(env.UNITY_DIRECTORY);
                 }
             }
@@ -62,7 +64,7 @@ pipeline {
         stage('Run Tests') {
             steps {
                 script {
-                    unity.runTests("${env.WORKSPACE}/${env.PROJECT_DIRECTORY}", '', params.TEST_FILTERS.split(';'));
+                    unity.runTests("${env.WORKSPACE}/${env.PROJECT_DIRECTORY}", '', params.TEST_FILTERS.split(';') as String[]);
                 }
             }
         }
@@ -98,7 +100,7 @@ pipeline {
             script {
                 if(params.DISCORD_WEBHOOK) {
                     withCredentials([string(credentialsId: params.DISCORD_WEBHOOK, variable: 'WEBHOOK_URL')]) {
-                        discord.sendMessage(env.WEBHOOK_URL, "Ran Jenkins Pipeline for ${env.JOB_BASE_NAME}", "[Build #${env.BUILD_NUMBER}](${env.BUILD_URL})", '3066993', '', [['**Build Result**', ':white_check_mark: Build succeeded!']]);
+                        discord.sendEmbed(env.WEBHOOK_URL, "Ran Jenkins Pipeline for ${env.JOB_BASE_NAME}", "[Build #${env.BUILD_NUMBER}](${env.BUILD_URL})", '3066993', [['**Build Result**', ':white_check_mark: Build succeeded!']]);
                     }
                 }
             }
@@ -108,17 +110,17 @@ pipeline {
             script {
                 if(params.DISCORD_WEBHOOK) {
                     withCredentials([string(credentialsId: params.DISCORD_WEBHOOK, variable: 'WEBHOOK_URL')]) {
-                        discord.sendMessage(env.WEBHOOK_URL, "Ran Jenkins Pipeline for ${env.JOB_BASE_NAME}", "[Build #${env.BUILD_NUMBER}](${env.BUILD_URL})", '15158332', '', [['**Build Result**', ':x: Build failed!']]);
+                        discord.sendEmbed(env.WEBHOOK_URL, "Ran Jenkins Pipeline for ${env.JOB_BASE_NAME}", "[Build #${env.BUILD_NUMBER}](${env.BUILD_URL})", '15158332', [['**Build Result**', ':x: Build failed!']]);
                     }
                 }
             }
         }
-
+ 
         unstable {
             script {
                 if(params.DISCORD_WEBHOOK) {
                     withCredentials([string(credentialsId: params.DISCORD_WEBHOOK, variable: 'WEBHOOK_URL')]) {
-                        discord.sendMessage(env.WEBHOOK_URL, "Ran Jenkins Pipeline for ${env.JOB_BASE_NAME}", "[Build #${env.BUILD_NUMBER}](${env.BUILD_URL})", '16776960', '', [['**Build Result**', ':warning: Build unstable!']]);
+                        discord.sendEmbed(env.WEBHOOK_URL, "Ran Jenkins Pipeline for ${env.JOB_BASE_NAME}", "[Build #${env.BUILD_NUMBER}](${env.BUILD_URL})", '16776960', [['**Build Result**', ':warning: Build unstable!']]);
                     }
                 }
             }
