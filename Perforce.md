@@ -1,3 +1,5 @@
+Note: This currently uses the [P4 Plugin for Jenkins](https://github.com/jenkinsci/p4-plugin).
+
 # Initialization
 ## `init`
 Set up the configuration for a Perforce connection.
