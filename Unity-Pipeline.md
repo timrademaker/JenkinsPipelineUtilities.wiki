@@ -64,7 +64,7 @@ pipeline {
         stage('Run Tests') {
             steps {
                 script {
-                    unity.runTests("${env.WORKSPACE}/${env.PROJECT_DIRECTORY}", '', params.TEST_FILTERS.split(';') as String[]);
+                    unity.runTests("${env.WORKSPACE}/${env.PROJECT_DIRECTORY}", '', params.TEST_FILTERS.split(';') as List<String>);
                 }
             }
         }
