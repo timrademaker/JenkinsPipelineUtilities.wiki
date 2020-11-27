@@ -8,7 +8,7 @@ Set up the configuration for a Perforce connection.
 
 `workspaceNameFormat`: The format to use for the (temporary) workspace. When this is the name of an existing workspace, the existing workspace is used instead.
 
-`workspaceTemplate` (optional): The workspace to use as a template for the Jenkins syncing workspace.
+`workspaceTemplate` (optional): The workspace to use as a template for the Jenkins syncing workspace. If this is a workspace you only use for build servers, you might want to enable "Allwrite" and "Clobber" in the workspace's file options to prevent potential issues.
 
 `viewMapping` (optional): The view mapping to use for the workspace.
 
