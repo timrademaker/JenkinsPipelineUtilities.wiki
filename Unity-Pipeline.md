@@ -37,7 +37,7 @@ pipeline {
     environment {
         // Perforce
         P4_CREDENTIALS = 'Tim180112_P4'                 // The ID of the Perforce credentials to use
-        P4_WORKSPACE_FORMAT = 'Tim180112-Jenkins-${env.JOB_BASE_NAME}'
+        P4_WORKSPACE_FORMAT = 'Tim180112-Jenkins-${JOB_BASE_NAME}'
         P4_WORKSPACE_TEMPLATE = 'Tim180112-Jenkins'     // The Perforce workspace to use as template
 
         // Project settings
