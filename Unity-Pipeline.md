@@ -11,7 +11,7 @@ pipeline {
     parameters {
         // Project
         string(defaultValue: params.BUILD_METHOD ? params.BUILD_METHOD : '', description: 'The method to execute in order to build the project.', name: 'BUILD_METHOD', trim: true)
-        string(defaultValue: params.TEST_FILTERS ? params.TEST_FILTERS : '', description: 'The test filters to use when running tests. Separate different filters with a \';\'.', name: 'TEST_FILTERS', trim: true)
+        string(defaultValue: params.TEST_FILTERS ? params.TEST_FILTERS : '', description: 'The test filters to use when running tests. Separate different filters with a \';\', or leave empty to not run any tests.', name: 'TEST_FILTERS', trim: true)
 
         // Discord
         credentials(credentialType: 'org.jenkinsci.plugins.plaincredentials.impl.StringCredentialsImpl', defaultValue: params.DISCORD_WEBHOOK ? params.DISCORD_WEBHOOK : '', description: 'The webhook to use to notify the team of build results.', name: 'DISCORD_WEBHOOK', required: false)
@@ -62,6 +62,12 @@ pipeline {
             }
         }
         stage('Run Tests') {
+            when {
+                expression {
+                    params.TEST_FILTERS.size() > 0;
+                }
+            }
+
             steps {
                 script {
                     unity.runTests("${env.WORKSPACE}/${env.PROJECT_DIRECTORY}", 'PlayMode', params.TEST_FILTERS.split(';') as List<String>);
