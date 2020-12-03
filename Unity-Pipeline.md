@@ -147,3 +147,27 @@ pipeline {
     }
 }
 ```
+
+## Build Method
+The build method used by the pipeline (`BUILD_METHOD` parameter) could look something like this:
+
+```
+using UnityEditor;
+
+public class ScriptBatch
+{
+    public static void BuildGame()
+    {
+        string path = "../out/build";
+        string[] levels = new string[] { "Assets/Resources/TestMap.unity" };
+
+        BuildPlayerOptions options = new BuildPlayerOptions();
+        options.locationPathName = path + "/Game.exe";
+        options.scenes = levels;
+        options.target = BuildTarget.StandaloneWindows64;
+        BuildPipeline.BuildPlayer(options);
+    }
+}
+```
+
+Using this would be done by setting `BUILD_METHOD` to "ScriptBatch.BuildGame".
