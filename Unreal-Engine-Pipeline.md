@@ -105,12 +105,12 @@ pipeline {
             steps {
                 script {
                     platformName = params.TARGET_PLATFORM;
-                    if(params.TARGET_PLATFORM.lower() in ['win64', 'win32']) {
+                    if(params.TARGET_PLATFORM.toLowerCase() in ['win64', 'win32']) {
                         platformName = 'Windows';
                     }
                     
                     contentRoot = "${env.BUILD_OUT_DIR}/${platformName}NoEditor";
-                    steam.createDepotManifest(params.STEAM_DEPOTID, contentRoot);
+                    steam.createDepotManifest(env.STEAM_DEPOTID, contentRoot);
                     appManifest = steam.createAppManifest(env.STEAM_APPID, env.STEAM_DEPOTID, contentRoot, "${env.JOB_BASE_NAME}-${env.BUILD_NUMBER}", params.IS_PREVIEW, setLiveOnBranch: params.STEAM_DEPLOYMENTBRANCH);
                     steam.tryDeploy(params.STEAM_CREDS, appManifest);
                 }
