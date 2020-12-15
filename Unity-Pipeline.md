@@ -92,7 +92,7 @@ pipeline {
             steps {
                 script {
                     contentRoot = "${env.WORKSPACE}/out/build";
-                    steam.createDepotManifest(params.STEAM_DEPOTID, contentRoot);
+                    steam.createDepotManifest(env.STEAM_DEPOTID, contentRoot);
                     appManifest = steam.createAppManifest(env.STEAM_APPID, env.STEAM_DEPOTID, contentRoot, "${env.JOB_BASE_NAME}-${env.BUILD_NUMBER}", params.IS_PREVIEW, setLiveOnBranch: params.STEAM_DEPLOYMENTBRANCH);
                     steam.tryDeploy(params.STEAM_CREDS, appManifest);
                 }
