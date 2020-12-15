@@ -58,6 +58,10 @@ pipeline {
                     p4.init(env.P4_CREDENTIALS, env.P4_WORKSPACE_FORMAT, env.P4_WORKSPACE_TEMPLATE)
                     p4.pull();
                     unity.init(env.UNITY_DIRECTORY);
+
+                    if(params.SHOULD_DEPLOY) {
+                        steam.setup();
+                    }
                 }
             }
         }
