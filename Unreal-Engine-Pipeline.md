@@ -62,6 +62,10 @@ pipeline {
                     p4.init(env.P4_CREDENTIALS, env.P4_WORKSPACE_FORMAT, env.P4_WORKSPACE_TEMPLATE)
                     p4.pull();
                     ue4.init(env.UE_DIR, params.TARGET_PLATFORM, params.CONFIGURATION);
+
+                    if(params.SHOULD_DEPLOY) {
+                        steam.setup();
+                    }
                 }
             }
         }
