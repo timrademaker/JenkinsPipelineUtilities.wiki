@@ -94,7 +94,7 @@ pipeline {
         stage('Package') {
             steps {
                 script {
-                    ue4.package("${env.WORKSPACE}/${env.PROJECT_DIRECTORY}", env.PROJECT_NAME, env.BUILD_OUT_DIR);
+                    ue4.packageProject("${env.WORKSPACE}/${env.PROJECT_DIRECTORY}", env.PROJECT_NAME, env.BUILD_OUT_DIR);
                 }
             }
         }
