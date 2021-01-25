@@ -61,3 +61,24 @@ Download a file.
 `downloadUrl`: The URL to download the file from.
 
 `outputFile`: The file to which the downloaded file should be output.
+
+# Copying and Renaming
+## `copy`
+Copy a file to a new location.
+### Parameters
+`fromPath`: The path of the file to copy.
+
+`toPath`: The path to copy the file to. Can also be a file name.
+
+`force`: If `true`, copy the file to the destination even if the file already exists. Defaults to `false`.
+
+`recurse`: Whether to copy subfolders and contents or not. Defaults to `true`.
+
+## `rename`
+Rename a file.
+### Parameters
+`path`: The path to the file or folder that should be renamed.
+
+`newName`: The new name for the file or folder.
+
+`force`: If `true`, change the file- or folder's name even if it is set to read only. Defaults to `false`.
