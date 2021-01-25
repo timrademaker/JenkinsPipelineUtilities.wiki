@@ -14,7 +14,7 @@ Returns `true` if either a file or a folder exists at the specified path.
 ### Parameters
 `path`: The path to the file or folder.
 
-# Creating And Deleting Items
+# Creating and Deleting Items
 ## `create`
 Used to create a new file with some content if the file doesn't exist.
 ### Parameters
