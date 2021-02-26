@@ -23,6 +23,8 @@ Executes a method from an editor script. This can be used to, for example, build
 
 `additionalParameters` (optional): Additional [command line arguments](https://docs.unity3d.com/Manual/CommandLineArguments.html) to pass to Unity. 
 
+`outputLogOnFailure` (optional): If true, the log file is printed to the console if Unity exits with a non-zero exit code. Defaults to true.
+
 ### Example
 `unity.execute('C:/Unity Workspace/ExampleProject', 'BuildScripts.BuildGame');`
 
