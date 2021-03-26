@@ -18,7 +18,7 @@ Set up the configuration for a Perforce connection.
 ## `pull`
 Get latest on files that are visible through your workspace's view mapping.
 ### Parameters
-`revision` (optional): The version or label to sync with. Latest by default.
+`revision` (optional): The version or label to sync with. Latest by default (represented by an empty string).
 
 `deleteGeneratedFiles` (optional): When set to `true`, files that are not in the depot are removed, and missing and modified files are re-added. Defaults to `false`.
 
