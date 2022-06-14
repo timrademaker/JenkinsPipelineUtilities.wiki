@@ -15,7 +15,7 @@ Executes a method from an editor script. This can be used to, for example, build
 
 `methodToExecute`: The method to execute. This follows the convention of `[Namespace.]ClassName.FunctionName`, where `FunctionName` is a public static member function of `ClassName`.
 
-`buildTarget` (optional): The build target for this project. Possible options are:`Standalone`, `Win`, `Win64`, `OSXUniversal`, `Linux64`, `iOS`, `Android`, `WebGL`, `XboxOne`, `PS4`, `WindowsStoreApps`, `Switch`, `tvOS`.
+`buildTarget` (optional): The build target for this project. Possible options are: `Standalone`, `Win`, `Win64`, `OSXUniversal`, `Linux64`, `iOS`, `Android`, `WebGL`, `XboxOne`, `PS4`, `WindowsStoreApps`, `Switch`, `tvOS`.
 
 `logFile` (optional): The file to log Unity's build output to. Defaults to `${env.WORKSPACE}/logs/UnityLog-${env.BUILD_NUMBER}.txt` if not specified.
 
@@ -29,6 +29,19 @@ Executes a method from an editor script. This can be used to, for example, build
 `unity.execute('C:/Unity Workspace/ExampleProject', 'BuildScripts.BuildGame');`
 
 `unity.execute('C:/Unity Workspace/ExampleProject', 'BuildScripts.BuildGame', 'PS4', '', true, '-noUpm -force-free');`
+
+A simple `BuildGame`-function could look as follows:
+```
+public class BuildScripts
+{
+    public static void BuildGame()
+    {
+        BuildPlayerOptions options = new BuildPlayerOptions();
+        // Set options here
+        BuildPipeline.BuildPlayer(options);
+    }
+}
+```
 
 # Running Tests
 ## `runTests`
