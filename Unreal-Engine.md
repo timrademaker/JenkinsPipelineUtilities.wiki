@@ -3,13 +3,15 @@
 ### Parameters
 `ueDir`: The root directory of Unreal Engine.
 
+`engineMajorVersion`: The major version of Unreal Engine used for the project.
+
 `platform` (optional): The platform you want to build the project for. `Win64` by default.
 
-`configuration` (optional): The configuration to build the project in. `Development` by default.
+`configuration` (optional): The configuration to build the project in. `Shipping` by default.
 ### Example
 `ue.init('C:/Program Files/Epic Games/UE_4.25');`
 
-`ue.init('C:/Program Files/Epic Games/UE_4.25', 'Win64', 'Shipping');`
+`ue.init('C:/Program Files/Epic Games/UE_4.25', '4', 'Win64', 'Shipping');`
 
 # Building and Packaging
 ## `build`
@@ -25,9 +27,9 @@ Build a project.
 
 `configuration` (optional): The target configuration to build this project in. If left empty, the target specified in `init` is used (default: `Development`).
 ### Example
-`ue4.build("${env.WORKSPACE}/Path/To/Project", 'ExampleProject');`
+`unreal.build("${env.WORKSPACE}/Path/To/Project", 'ExampleProject');`
 
-`ue4.build("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', '', 'Win32', 'Shipping');`
+`unreal.build("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', '', 'Win32', 'Shipping');`
 
 ## `packageProject`
 Packages a project.
@@ -44,9 +46,9 @@ Packages a project.
 
 `configuration` (optional): The target configuration to build this project in. If left empty, the target specified in `init` is used.
 ### Example
-`ue4.package("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', "${env.WORKSPACE}/Builds");`
+`unreal.package("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', "${env.WORKSPACE}/Builds");`
 
-`ue4.package("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', "${env.WORKSPACE}/Builds", '', 'Win32', 'Shipping');`
+`unreal.package("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', "${env.WORKSPACE}/Builds", '', 'Win32', 'Shipping');`
 
 # Data Validation
 ## `validateData`
@@ -71,7 +73,7 @@ Run tests with a specified name or containing a specified string.
 
 `minimumPriority` (optional): The minimum priority of the tests to run. Options: `Low`, `Medium`, `High`, `Critical`.
 ### Example
-`ue4.runTestsNamed("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', ['Project.TestName', 'Interaction']);`
+`unreal.runTestsNamed("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', ['Project.TestName', 'Interaction']);`
 
 
 ## `runTestsCheckpointed`
@@ -85,7 +87,7 @@ Run tests with a specified name or containing a specified string, with checkpoin
 
 `minimumPriority` (optional): The minimum priority of the tests to run. Options: `Low`, `Medium`, `High`, `Critical`.
 ### Example
-`ue4.runTestsContaining("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', ['PlayerInteraction']);`
+`unreal.runTestsContaining("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', ['PlayerInteraction']);`
 
 
 ## `runTestsFiltered`
@@ -98,7 +100,7 @@ Run tests with a specified name or containing a specified string, with checkpoin
 
 `minimumPriority` (optional): The minimum priority of the tests to run. Options: `Low`, `Medium`, `High`, `Critical`.
 ### Example
-`ue4.runTestsFiltered("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', 'Smoke');`
+`unreal.runTestsFiltered("${env.WORKSPACE}/Path/To/Project", 'ExampleProject', 'Smoke');`
 
 
 ## `runAllTests`
@@ -109,4 +111,4 @@ Run tests with a specified name or containing a specified string, with checkpoin
 
 `minimumPriority` (optional): The minimum priority of the tests to run. Options: `Low`, `Medium`, `High`, `Critical`.
 ### Example
-`ue4.runAllTests("${env.WORKSPACE}/Path/To/Project", 'ExampleProject');`
+`unreal.runAllTests("${env.WORKSPACE}/Path/To/Project", 'ExampleProject');`
