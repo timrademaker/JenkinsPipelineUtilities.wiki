@@ -61,7 +61,7 @@ pipeline {
                 script {
                     p4.init(env.P4_CREDENTIALS, env.P4_WORKSPACE_FORMAT, env.P4_WORKSPACE_TEMPLATE)
                     p4.pull();
-                    ue4.init(env.UE_DIR, params.TARGET_PLATFORM, params.CONFIGURATION);
+                    unreal.init(env.UE_DIR, '4', params.TARGET_PLATFORM, params.CONFIGURATION);
 
                     if(params.SHOULD_DEPLOY) {
                         steam.setup();
@@ -78,7 +78,7 @@ pipeline {
             
             steps {
                 script {
-                    ue4.build("${env.WORKSPACE}/${env.PROJECT_DIRECTORY}", env.PROJECT_NAME);
+                    unreal.build("${env.WORKSPACE}/${env.PROJECT_DIRECTORY}", env.PROJECT_NAME);
                 }
             }
         }
@@ -86,7 +86,7 @@ pipeline {
             steps {
                 script {
                     if(params.TEST_FILTERS) {
-                        ue4.runTestsNamed("${env.WORKSPACE}/${env.PROJECT_DIRECTORY}", env.PROJECT_NAME, params.TEST_FILTERS.split(';') as List<String>);
+                        unreal.runTestsNamed("${env.WORKSPACE}/${env.PROJECT_DIRECTORY}", env.PROJECT_NAME, params.TEST_FILTERS.split(';') as List<String>);
                     }
                 }
             }
@@ -94,7 +94,7 @@ pipeline {
         stage('Package') {
             steps {
                 script {
-                    ue4.packageProject("${env.WORKSPACE}/${env.PROJECT_DIRECTORY}", env.PROJECT_NAME, env.BUILD_OUT_DIR);
+                    unreal.packageProject("${env.WORKSPACE}/${env.PROJECT_DIRECTORY}", env.PROJECT_NAME, env.BUILD_OUT_DIR);
                 }
             }
         }
