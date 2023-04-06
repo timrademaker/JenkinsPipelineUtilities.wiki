@@ -9,9 +9,9 @@
 
 `configuration` (optional): The configuration to build the project in. `Shipping` by default.
 ### Example
-`ue.init('C:/Program Files/Epic Games/UE_4.25');`
+`unreal.init('C:/Program Files/Epic Games/UE_4.25');`
 
-`ue.init('C:/Program Files/Epic Games/UE_4.25', '4', 'Win64', 'Shipping');`
+`unreal.init('C:/Program Files/Epic Games/UE_4.25', '4', 'Win64', 'Shipping');`
 
 # Building and Packaging
 ## `build`
